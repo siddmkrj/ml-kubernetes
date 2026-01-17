@@ -1,0 +1,20 @@
+containers:
+- name: ml-api
+  image: ml-api:2.1
+  ports:
+  - containerPort: 8001
+
+  startupProbe:
+    httpGet:
+      path: /healthz
+      port: 8001
+    failureThreshold: 30
+    periodSeconds: 10
+
+  readinessProbe:
+    httpGet:
+      path: /healthz
+      port: 8001
+    initialDelaySeconds: 5
+    periodSeconds: 5
+    failureThreshold: 3
