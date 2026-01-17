@@ -1,3 +1,4 @@
+import socket
 from fastapi import FastAPI
 from pydantic import BaseModel
 from transformers import pipeline
@@ -13,6 +14,14 @@ MASK_TOKEN = fill_mask.tokenizer.mask_token  # "[MASK]"
 
 class MaskRequest(BaseModel):
     text: str
+
+@app.get("/whoami")
+def whoami():
+    return {
+        "hostname": socket.gethostname(),
+        "pod_ip": os.getenv("POD_IP", "unknown")
+    }
+
 
 @app.get("/healthz")
 def healthz():

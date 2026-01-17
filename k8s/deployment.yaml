@@ -14,10 +14,14 @@ spec:
     spec:
       containers:
       - name: ml-api
-        image: ml-api:2.4
+        image: ml-api:2.9
         ports:
         - containerPort: 8001
-
+        env:
+        - name: POD_IP
+          valueFrom:
+            fieldRef:
+                fieldPath: status.podIP
         startupProbe:
           httpGet:
             path: /healthz
