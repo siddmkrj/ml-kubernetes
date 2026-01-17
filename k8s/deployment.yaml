@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
       - name: ml-api
-        image: ml-api:2.9
+        image: ml-api:3.0
         ports:
         - containerPort: 8001
         env:

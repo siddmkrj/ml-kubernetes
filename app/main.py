@@ -1,3 +1,4 @@
+import os
 import socket
 from fastapi import FastAPI
 from pydantic import BaseModel
