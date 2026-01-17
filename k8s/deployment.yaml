@@ -1,20 +1,34 @@
-containers:
-- name: ml-api
-  image: ml-api:2.1
-  ports:
-  - containerPort: 8001
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ml-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ml-api
+  template:
+    metadata:
+      labels:
+        app: ml-api
+    spec:
+      containers:
+      - name: ml-api
+        image: ml-api:2.4
+        ports:
+        - containerPort: 8001
 
-  startupProbe:
-    httpGet:
-      path: /healthz
-      port: 8001
-    failureThreshold: 30
-    periodSeconds: 10
+        startupProbe:
+          httpGet:
+            path: /healthz
+            port: 8001
+          failureThreshold: 30
+          periodSeconds: 10
 
-  readinessProbe:
-    httpGet:
-      path: /healthz
-      port: 8001
-    initialDelaySeconds: 5
-    periodSeconds: 5
-    failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8001
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          failureThreshold: 3
